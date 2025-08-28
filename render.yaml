@@ -1,0 +1,14 @@
+# Render deployment configuration for ZEPLYNK Vite/React app
+
+services:
+  - type: web
+    name: zeplynk-client
+    env: node
+    buildCommand: npm install && npm run build
+    startCommand: npm run preview
+    rootDir: pixel-oasis
+    envVars:
+      - key: NODE_VERSION
+        value: 18
+    plan: free
+    autoDeploy: true
